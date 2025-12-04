@@ -1,0 +1,21 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h4>Book — {{ flight.airline }} {{ flight.flight_number }}</h4>
+      <form method="post">{% csrf_token %}
+        <div class="mb-3">
+          <label class="form-label">Passenger Name</label>
+          <input class="form-control" name="name" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Passengers</label>
+          <input class="form-control" name="passengers" type="number" min="1" max="{{ flight.seats }}" value="1" required>
+        </div>
+        <button class="btn btn-primary w-100">Proceed to Payment</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

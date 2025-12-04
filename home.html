@@ -1,0 +1,41 @@
+{% extends 'booking/base.html' %}
+{% block content %}
+<section class="hero text-center">
+  <div class="container">
+    <h1 class="display-5 fw-bold">Find your Perfect Flight</h1>
+    <p class="lead">Fast & Simple Booking.</p>
+    <div class="row g-3 justify-content-center mt-4">
+      <div class="col-md-8">
+        <form action="{% url 'booking:flight_list' %}" method="get" class="d-flex">
+          <input class="form-control me-2" name="q" placeholder="Search origin or destination">
+          <button class="btn btn-primary">Search</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mt-5">
+  <h3>Popular flights</h3>
+  <div class="row">
+    {% for f in flights %}
+    <div class="col-md-4 my-3">
+      <div class="card card-flight p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <h5 class="mb-1">{{ f.airline }} — {{ f.flight_number }}</h5>
+            <p class="mb-0">{{ f.origin }} → {{ f.destination }}</p>
+            <small class="text-muted">{{ f.departure|date:"M d, Y H:i" }} • Seats: {{ f.seats }}</small>
+          </div>
+          <div class="text-end">
+            <h4 class="text-primary">₹{{ f.price }}</h4>
+            <a href="{% url 'booking:flight_detail' f.id %}" class="btn btn-sm btn-outline-primary mt-2">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p>No flights yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
